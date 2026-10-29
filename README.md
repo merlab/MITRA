@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="LIMIT-logo.svg" alt="LIMIT logo" width="450">
+</p>
+
 # LIMIT: label-free tile selection for whole-slide images
 
 LIMIT selects a fraction of each whole-slide image's tiles using no label of any kind -- only a
