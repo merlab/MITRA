@@ -1,0 +1,57 @@
+# LIMIT from-scratch pipeline configuration.
+# Copy this file (e.g. to config.yaml), edit it, then run:
+#     python run_pipeline.py --config config.yaml
+# Only input.wsi_dir is required -- every other key below shows its default.
+
+input:
+  wsi_dir: /path/to/your/wsis        # folder of whole-slide images (.svs .tif .tiff .ndpi .mrxs .vms .vmu .scn .bif)
+                                      # one slide = one patient; the patient ID is the filename without extension
+  labels_csv: null                   # optional: CSV with columns "patient_id,label" (label = 0/1), only needed if classifier.train is true
+
+output_dir: ./limit_output           # everything this run produces goes here; safe to re-run (finished steps are cached and skipped)
+
+tiling:
+  tile_size: 256                     # px. The released ranker-only checkpoint (../inference) was trained at 256px @ 0.5 um/px --
+  mpp: 0.5                           # training a fresh ranker here (the default) adapts to whatever you set, but 256px/0.5um is
+  assume_mpp: 0.25                   # a reasonable starting point. assume_mpp is used only if a slide has no MPP in its metadata.
+  max_tiles_per_slide: 4000
+
+embedding:
+  model: uni                         # uni = UNI2-h (1536-d) | virchow = Virchow2 (2560-d). Both are gated on Hugging Face Hub --
+  batch_size: 64                     # see the README for how to request access and set HUGGINGFACE_TOKEN.
+  device: auto                       # auto | cuda | cpu
+
+ssl_ranker:
+  train: true                        # train a fresh, label-free ranker on THIS cohort (recommended -- it is unsupervised and
+  checkpoint_path: null              # specific to your slides). If false, checkpoint_path must point at a ranker .pth you already have.
+  num_epochs: 25
+  patience: 6                        # early-stopping patience, in epochs
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  batch_patients: 8                  # patients per training batch -- contrastive learning needs several valid patients per batch,
+                                      # so this cohort should have at least a handful of patients (ideally dozens+) for the ranker
+                                      # to learn anything useful; a single patient cannot be trained on with this method.
+  max_tiles_per_bag: 256             # tiles sampled per patient per training step
+  val_fraction: 0.15
+  random_seed: 42
+
+selection:
+  strategy: hybrid                   # hybrid (ranker + clustering, LIMIT as originally specified) | ranker_only (ranker alone)
+  tile_budget: 0.40                  # fraction of each slide's tiles kept
+  ranker_fraction: null              # hybrid only: fraction of tile_budget picked BY THE RANKER (default: tile_budget / 2).
+                                      # Must be <= tile_budget; e.g. 0.35 with tile_budget 0.40 gives a 35% ranker / 5% clustering split.
+  cluster_pick: diverse              # hybrid only, how the clustering half is chosen inside each cluster:
+                                      #   diverse  = spread across each cluster's centre-to-edge range (round-robin over clusters)
+                                      #   centroid = the tiles nearest each cluster's centre first
+                                      #   outlier  = density-noise tiles first, then the tiles farthest from their cluster's centre
+                                      #   balanced = an equal quota per cluster, highest-ranked tiles first inside it
+  pilot_sweep:                       # hybrid only: a one-time, label-free search over dimension-reduction + clustering configs
+    n_pilot_patients: 20             # (run once per embedding model, then reused for every patient's own clustering)
+    max_tiles: 4000
+    cluster_families: null           # null = search both HDBSCAN and Gaussian-mixture configs; or restrict to e.g. ["hdbscan"]
+
+classifier:                          # optional: cross-validate a simple tile-level random-forest classifier on the SELECTED tiles
+  train: false                       # requires input.labels_csv. This is a sanity-check baseline, not LIMIT's own MIL/DANN model.
+  n_estimators: 300
+  cv_folds: 5
+  random_seed: 42

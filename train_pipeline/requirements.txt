@@ -1,0 +1,25 @@
+# Core
+torch>=2.2
+numpy>=1.24,<2
+pandas>=2.0
+scikit-learn>=1.3
+pyyaml>=6.0
+
+# Foundation-model embeddings
+timm>=1.0
+python-dotenv>=1.0
+huggingface_hub>=0.20
+
+# Clustering / dimension reduction
+hdbscan>=0.8.33
+umap-learn>=0.5
+
+# Tiling
+openslide-python>=1.3
+Pillow>=10.0
+
+# Progress bars
+tqdm>=4.65
+
+# Optional (not required): cuml (RAPIDS) for GPU-accelerated PCA/UMAP/GMM.
+# The pipeline runs fully on CPU/plain-PyTorch-GPU without it, just slower for the DR/clustering step.
