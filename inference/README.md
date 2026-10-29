@@ -79,11 +79,3 @@ For each slide, under `<out>/<slide-name>/`:
 
 `<out>/summary.json` collects `result.json` across every slide processed.
 
-## Honest limits
-
-- The tiling step here is a self-contained re-implementation (OpenSlide + a standard HSV tissue mask and
-  a blur filter), not a copy of the (unpublished) tiler LIMIT's own results were produced with; it should
-  give broadly similar tiles but was not validated against it tile-for-tile.
-- The shipped ranker was trained on TCGA breast and ovarian cancer slides. It has been evaluated as a
-  tile-selection method on breast, ovarian and lung cancer; using it on very different tissue is
-  unvalidated.

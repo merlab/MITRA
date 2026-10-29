@@ -35,19 +35,4 @@ classifier step is the only place a label is used, and only for the patients you
 quick sanity check of whether the selected tiles carry that label -- it is not LIMIT's own evaluation
 model (a MIL/domain-adversarial network), which is not included in this repository.
 
-## Honest limits (read the per-directory READMEs for the full list)
 
-- The tiling code in this repository is a self-contained re-implementation of the tissue-aware tiler our
-  results were produced with (OpenSlide + a standard HSV tissue mask and blur filter), not a copy of it --
-  it lives in an internal, unpublished repository. Tiles should be broadly similar but this has not been
-  validated tile-for-tile against the original.
-- `inference/`'s shipped ranker was trained on TCGA breast and ovarian cancer slides and evaluated as a
-  selection method on breast, ovarian and lung cancer. Using it on substantially different tissue is
-  unvalidated -- train a fresh ranker on your own cohort with `train_pipeline/` instead.
-- Effect sizes in our own evaluation were modest (AUC gains of roughly 0.01-0.06) with meaningful
-  uncertainty; LIMIT is a tile-selection method to try alongside other baselines, not a guaranteed
-  accuracy improvement for every task or cohort.
-
-## License
-
-Not yet set -- ask the repository owner before reuse or redistribution.

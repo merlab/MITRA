@@ -84,14 +84,4 @@ launched again with the same config. Stages:
 `output_dir/run_summary.json` gives the headline numbers (patients tiled, average tiles kept, classifier
 AUC if run) at the end.
 
-## Honest limits
 
-- The tiling step here is a self-contained re-implementation (OpenSlide + a standard HSV tissue mask and
-  a blur filter), not a copy of the (unpublished) tiler LIMIT's own results were produced with. It should
-  give broadly similar tiles but has not been validated against it tile-for-tile.
-- Tissue/atypia priors and the adaptive per-slide budget from the research codebase are not included here;
-  every result LIMIT reports used a fixed per-slide budget with no prior, so this matches that setting.
-  The `facility_location_greedy` coreset strategies are likewise not included (not what LIMIT ships).
-- A ranker trained on a small or narrow cohort (few slides, one tissue type, little morphological
-  variety) is not the same ranker LIMIT's results were produced with, and its selections should not be
-  assumed to carry the same accuracy gains without your own evaluation.
