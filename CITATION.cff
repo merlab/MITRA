@@ -20,7 +20,7 @@ authors:
     given-names: Majid
     email: majidkomeili@cunet.carleton.ca
     affiliation: "School of Computer Science, Carleton University"
-repository-code: "https://github.com/EbrahimiAmirHosein/MITRA"
+repository-code: "https://github.com/merlab/MITRA"
 license: MIT
 version: 1.0.0
 date-released: 2026-12-08
