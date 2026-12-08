@@ -8,10 +8,10 @@ tile bag. Two strategies:
                outlier (density-noise tiles first, then farthest-from-centre), or balanced (an equal
                quota per cluster, highest-ranked tiles first inside it).
 
-This is a trimmed version of LIMIT's selection code: the tissue/atypia priors and the adaptive
+This is a trimmed version of MITRA's selection code: the tissue/atypia priors and the adaptive
 per-slide budget are research-only additions, not included here (every released result used a FIXED
 per-slide budget with no prior), and the facility-location coreset strategies aren't included since
-LIMIT does not ship with them.
+MITRA does not ship with them.
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def compute_ssl_attention_scores(embeddings, ssl_model, device=None, window: int
 
 def whole_bag_attention(embeddings, ssl_model, device=None) -> np.ndarray:
     """A single softmax over the whole bag (what ranker_only actually uses to select -- cheap, one
-    forward pass; ties for accuracy with the windowed score above under every evaluation LIMIT ran)."""
+    forward pass; ties for accuracy with the windowed score above under every evaluation MITRA ran)."""
     embeddings = np.asarray(embeddings, dtype=np.float32)
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ssl_model.eval()
@@ -122,7 +122,7 @@ def _round_robin_pick(cluster_orders: list[list[int]], quota: int, excluded: set
 
 def select_hybrid(embeddings, cluster_labels, ssl_model, tile_budget: float, ranker_fraction: float | None = None,
                    cluster_pick: str = "diverse", device=None, random_seed: int = 42) -> np.ndarray:
-    """`ranker_fraction` of the bag (default: tile_budget / 2, LIMIT as originally specified) goes to the
+    """`ranker_fraction` of the bag (default: tile_budget / 2, i.e. MITRA-RD) goes to the
     ranker's top-scored tiles (windowed attention, so it matches the ranker's training bag size); the rest
     of `tile_budget` is filled from `cluster_labels` by `cluster_pick`. Sorted ascending indices."""
     embeddings = np.asarray(embeddings)

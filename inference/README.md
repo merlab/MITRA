@@ -1,12 +1,12 @@
-# LIMIT: tile generation (ranker-only, pretrained)
+# MITRA: tile generation (MITRA-R, pretrained)
 
-Generate LIMIT-selected tiles for a whole-slide image with **one command**, no config file, no
-training. This uses LIMIT's best-performing, cheapest setup -- **ranker-only** selection: the top 40%
+Generate MITRA-selected tiles for a whole-slide image with **one command**, no config file, no
+training. This uses MITRA's best-performing, cheapest setup -- **MITRA-R** (ranker-only) selection: the top 40%
 (configurable) of each slide's tiles by a pretrained, label-free ranker's whole-bag attention. No
 clustering step, and the ranker was trained with no label of any kind (patient-identity contrastive
 learning only -- see the top-level README for what that means).
 
-If you want to retrain the ranker (or try the full hybrid ranker+clustering strategy) on **your own**
+If you want to retrain the ranker (or try MITRA-RD, the hybrid ranker+clustering strategy) on **your own**
 cohort of slides instead of using our pretrained checkpoint, see `../train_pipeline/` instead.
 
 ## Install
@@ -71,7 +71,7 @@ For each slide, under `<out>/<slide-name>/`:
   so it is the right place to look if you want a different cutoff, or to rank tiles yourself
 - `interpretability.png` -- a single overlay image: a low-resolution mosaic of every kept tile, tinted
   blue-to-red by its attention score (built entirely from the tiles already on disk, no re-read of the
-  slide), with the tiles LIMIT selected outlined in gold; skip it with `--no-viz`. On a large slide at
+  slide), with the tiles MITRA selected outlined in gold; skip it with `--no-viz`. On a large slide at
   the default `--max-tiles`, the kept tiles are a random sample spread across the tissue rather than
   a full covering of it, so the picture can look sparse/speckled -- that reflects what was actually
   kept and scored, not a rendering bug; raise `--max-tiles` for a denser picture

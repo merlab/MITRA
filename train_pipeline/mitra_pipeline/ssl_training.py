@@ -1,4 +1,4 @@
-"""LIMIT's self-supervised, patient-ID-contrastive tile ranker: trained with NO label anywhere in its
+"""MITRA's self-supervised, patient-ID-contrastive tile ranker: trained with NO label anywhere in its
 loss. Two "views" per patient -- original tiles vs. augmented tiles (or, with no augmentation available,
 the same tiles with a small amount of Gaussian jitter) -- are pulled together in embedding space via
 NT-Xent contrastive learning (patient identity is the only supervisory signal), while an attention-entropy

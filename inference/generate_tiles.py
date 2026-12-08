@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate LIMIT-selected tiles for one slide or a folder of slides, using LIMIT's best-performing,
+"""Generate MITRA-selected tiles for one slide or a folder of slides, using MITRA's best-performing,
 cheapest setup: ranker-only selection (whole-bag attention from our pretrained, label-free ranker;
 no clustering, no config file). See README.md.
 
@@ -17,11 +17,10 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from limit_infer.embedding import EMBEDDING_DIMS, embed_tiles  # noqa: E402
-from limit_infer.select import load_ranker, select_ranker_only  # noqa: E402
-from limit_infer.tiling import SLIDE_EXTS, tile_slide  # noqa: E402
-from limit_infer.visualize import render_overlay  # noqa: E402
-
+from mitra_infer.embedding import EMBEDDING_DIMS, embed_tiles 
+from mitra_infer.select import load_ranker, select_ranker_only  
+from mitra_infer.tiling import SLIDE_EXTS, tile_slide  
+from mitra_infer.visualize import render_overlay  
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CHECKPOINTS = {"uni": ROOT / "checkpoints" / "ssl_ranker_uni.pth", "virchow": ROOT / "checkpoints" / "ssl_ranker_virchow.pth"}
 
@@ -63,7 +62,7 @@ def main():
     src.add_argument("--wsi-dir", help="path to a folder of whole-slide images (processed recursively)")
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--embedding", choices=["uni", "virchow"], default="uni", help="uni = UNI2-h (1536-d, default) | virchow = Virchow2 (2560-d)")
-    ap.add_argument("--tile-budget", type=float, default=0.40, help="fraction of each slide's tiles to keep (default: 0.40, LIMIT's evaluated budget)")
+    ap.add_argument("--tile-budget", type=float, default=0.40, help="fraction of each slide's tiles to keep (default: 0.40, MITRA's evaluated budget)")
     ap.add_argument("--tile-size", type=int, default=256, help="px (default: 256, the spec the ranker was trained at)")
     ap.add_argument("--mpp", type=float, default=0.5, help="target microns-per-pixel (default: 0.5, the spec the ranker was trained at)")
     ap.add_argument("--max-tiles", type=int, default=4000, help="cap on tiles read per slide before selection")

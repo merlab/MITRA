@@ -13,7 +13,7 @@ DEFAULTS: dict[str, Any] = {
         "wsi_dir": None,             # REQUIRED: folder of whole-slide images
         "labels_csv": None,          # optional: CSV with columns patient_id,label (0/1), for the optional classifier
     },
-    "output_dir": "./limit_output",
+    "output_dir": "./mitra_output",
     "tiling": {
         "tile_size": 256,            # px; the released ranker checkpoint (inference/) was trained at 256px @ 0.5 um/px
         "mpp": 0.5,

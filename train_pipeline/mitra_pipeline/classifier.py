@@ -1,7 +1,7 @@
 """Optional: a tile-level random-forest classifier on the selected tiles, cross-validated at the patient
-level. This is a simple baseline predictor for whatever binary label you supply -- it is NOT the MIL/DANN
-model LIMIT's own paper/results use; it exists so `selection.classifier.train: true` gives a quick sanity
-check ("did the selected tiles carry the label at all?") without needing a separate MIL training setup."""
+level. This is a simple baseline predictor for whatever binary label you supply -- a simplified version of the
+random-forest predictor in MITRA's paper (no cohort-balanced weighting or per-tree tile cap); it exists so `selection.classifier.train: true` gives a quick sanity
+check ("did the selected tiles carry the label at all?") without reproducing the paper's full evaluation."""
 from __future__ import annotations
 
 import json

@@ -1,4 +1,4 @@
-"""The unsupervised, patient-ID-contrastive tile-attention selector: LIMIT's
+"""The unsupervised, patient-ID-contrastive tile-attention selector: MITRA's
 original scorer. Trained with no TP53 label anywhere in its loss (see
 selection/teacher_training.py's train_ssl_hybrid_selector) -- two tile-set
 "views" of the same patient (original tiles vs. augmented tiles) are pulled

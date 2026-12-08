@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-command entry point for the LIMIT from-scratch pipeline.
+"""Single-command entry point for the MITRA from-scratch pipeline.
 
 Usage:
     python run_pipeline.py --config config.yaml
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from limit_pipeline.pipeline import run  # noqa: E402
+from mitra_pipeline.pipeline import run  # noqa: E402
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

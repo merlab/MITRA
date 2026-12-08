@@ -3,7 +3,7 @@
 Builds a single low-resolution mosaic from the same tile PNGs `tiling.tile_slide` already wrote to
 disk -- it does not re-open the whole-slide image, so it costs almost nothing on top of selection.
 Each kept tile is placed at its grid position and tinted by the ranker's raw attention score (blue =
-low, red = high, min-max normalized within the slide); tiles LIMIT selected are outlined in gold. Grid
+low, red = high, min-max normalized within the slide); tiles MITRA selected are outlined in gold. Grid
 cells with no kept tile (background, or filtered out, or never reached because of `--max-tiles`) are
 left blank, so the picture shows exactly what the ranker saw and chose -- nothing more.
 

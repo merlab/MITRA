@@ -1,7 +1,7 @@
 """Tissue-aware grid tiling of a whole-slide image.
 
 This is a self-contained re-implementation (openslide + a standard HSV/Otsu tissue mask and a Laplacian
-blur filter) of the spirit of the tissue-aware tiler LIMIT was trained with -- NOT a copy of that tiler
+blur filter) of the spirit of the tissue-aware tiler MITRA was trained with -- NOT a copy of that tiler
 (it lives in an internal, unpublished repo and isn't included here). Tile size and target MPP default to
 the spec the released embeddings/ranker were trained at (256 px, 0.5 um/px); using different values is
 supported but the ranker was not validated at other scales.

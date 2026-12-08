@@ -10,7 +10,7 @@ import torch
 logger = logging.getLogger(__name__)
 
 try:
-    import cuml  # noqa: F401
+    import cuml  
 
     HAS_CUML = True
 except ImportError:

@@ -1,5 +1,5 @@
 """Hyperparameter sweep over DR/clustering configs, used once per embedding type
-to pick a reasonable default before the real LIMIT strategy grid runs.
+to pick a reasonable default before the real MITRA strategy grid runs.
 
 Fits each DR once and reuses the reduced matrix across all cluster configs;
 Laplacian/poly KernelPCA are excluded from this pilot grid (pathological on

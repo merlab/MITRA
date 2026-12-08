@@ -1,6 +1,6 @@
-"""LIMIT ranker-only tile selection: top-K% of a slide's tiles by the self-supervised ranker's whole-bag
+"""MITRA ranker-only tile selection: top-K% of a slide's tiles by the self-supervised ranker's whole-bag
 attention. No clustering, no label of any kind -- a single forward pass through the shipped ranker
-checkpoint. This is LIMIT's best-performing, cheapest setup (see the top-level README)."""
+checkpoint. This is MITRA's best-performing, cheapest setup (see the top-level README)."""
 from __future__ import annotations
 
 import numpy as np

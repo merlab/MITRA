@@ -1,6 +1,6 @@
-# LIMIT: train-from-scratch pipeline
+# MITRA: train-from-scratch pipeline
 
-Run LIMIT's full, label-free tile-selection pipeline on **your own** cohort of whole-slide images: tiling,
+Run MITRA's full, label-free tile-selection pipeline on **your own** cohort of whole-slide images: tiling,
 foundation-model embeddings, a self-supervised tile ranker trained from scratch on your slides, and
 (for the hybrid strategy) a label-free clustering step -- all the way to a folder of selected tiles per
 slide. Optionally, cross-validate a simple classifier on the selected tiles against a label you supply.
@@ -8,17 +8,17 @@ slide. Optionally, cross-validate a simple classifier on the selected tiles agai
 No TP53 label, or any other label, is used by tiling, embedding, ranker training, or selection. A label
 is only ever used by the optional classifier step at the end, and only for the patients you label.
 
-## What "hybrid" vs "ranker_only" means
+## What "hybrid" (MITRA-RD) vs "ranker_only" (MITRA-R) means
 
-- **`ranker_only`**: the self-supervised ranker alone picks the top `tile_budget` of each slide's tiles by
-  attention. Cheap (a single forward pass per slide) and, in LIMIT's own evaluation, at least as accurate
+- **`ranker_only`** (MITRA-R): the self-supervised ranker alone picks the top `tile_budget` of each slide's tiles by
+  attention. Cheap (a single forward pass per slide) and, in MITRA's own evaluation, at least as accurate
   as the hybrid strategy.
-- **`hybrid`**: `ranker_fraction` of the budget (default half) goes to the ranker's top-scored tiles; the
-  rest is filled by a per-slide clustering step (`selection.cluster_pick` chooses how). This is LIMIT
+- **`hybrid`** (MITRA-RD): `ranker_fraction` of the budget (default half) goes to the ranker's top-scored tiles; the
+  rest is filled by a per-slide clustering step (`selection.cluster_pick` chooses how). This is MITRA
   exactly as originally specified. It costs much more compute (a full dimension-reduction + clustering
-  pass per slide) for results that, on the cohorts LIMIT was evaluated on, were not reliably better.
+  pass per slide) for results that, on the cohorts MITRA was evaluated on, were not reliably better.
 
-If you just want tiles from LIMIT's best-performing, cheapest setup with no training step, use
+If you just want tiles from MITRA's best-performing, cheapest setup with no training step, use
 `../inference/` instead -- it applies our already-trained ranker-only checkpoint and needs no config file.
 This directory is for retraining the ranker (and, optionally, the clustering step) on your own data.
 
@@ -79,7 +79,8 @@ launched again with the same config. Stages:
    only) `output_dir/pilot_sweep_table.csv` recording the clustering config the sweep chose.
 5. **Optional classifier** -- if `classifier.train: true`, a 5-fold (default) cross-validated tile-level
    random forest on the selected tiles, `output_dir/classifier_results.json`. This is a quick sanity
-   check ("did the selected tiles carry the label?"), not LIMIT's own MIL/DANN model.
+   check ("did the selected tiles carry the label?"), a simplified version of the paper's random-forest
+   predictor (no cohort-balanced weighting or per-tree tile cap), not a reproduction of its numbers.
 
 `output_dir/run_summary.json` gives the headline numbers (patients tiled, average tiles kept, classifier
 AUC if run) at the end.

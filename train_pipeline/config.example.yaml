@@ -1,4 +1,4 @@
-# LIMIT from-scratch pipeline configuration.
+# MITRA from-scratch pipeline configuration.
 # Copy this file (e.g. to config.yaml), edit it, then run:
 #     python run_pipeline.py --config config.yaml
 # Only input.wsi_dir is required -- every other key below shows its default.
@@ -8,7 +8,7 @@ input:
                                       # one slide = one patient; the patient ID is the filename without extension
   labels_csv: null                   # optional: CSV with columns "patient_id,label" (label = 0/1), only needed if classifier.train is true
 
-output_dir: ./limit_output           # everything this run produces goes here; safe to re-run (finished steps are cached and skipped)
+output_dir: ./mitra_output           # everything this run produces goes here; safe to re-run (finished steps are cached and skipped)
 
 tiling:
   tile_size: 256                     # px. The released ranker-only checkpoint (../inference) was trained at 256px @ 0.5 um/px --
@@ -36,7 +36,7 @@ ssl_ranker:
   random_seed: 42
 
 selection:
-  strategy: hybrid                   # hybrid (ranker + clustering, LIMIT as originally specified) | ranker_only (ranker alone)
+  strategy: hybrid                   # hybrid = MITRA-RD (ranker + clustering) | ranker_only = MITRA-R (ranker alone)
   tile_budget: 0.40                  # fraction of each slide's tiles kept
   ranker_fraction: null              # hybrid only: fraction of tile_budget picked BY THE RANKER (default: tile_budget / 2).
                                       # Must be <= tile_budget; e.g. 0.35 with tile_budget 0.40 gives a 35% ranker / 5% clustering split.
@@ -51,7 +51,7 @@ selection:
     cluster_families: null           # null = search both HDBSCAN and Gaussian-mixture configs; or restrict to e.g. ["hdbscan"]
 
 classifier:                          # optional: cross-validate a simple tile-level random-forest classifier on the SELECTED tiles
-  train: false                       # requires input.labels_csv. This is a sanity-check baseline, not LIMIT's own MIL/DANN model.
+  train: false                       # requires input.labels_csv. This is a sanity-check baseline, a simplified version of the paper's random forest.
   n_estimators: 300
   cv_folds: 5
   random_seed: 42
