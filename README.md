@@ -37,3 +37,4 @@ predictor used in the paper (no cohort-balanced weighting or per-tree tile cap),
 the paper's numbers.
 
 
+##### **MITRA's code is MIT-licensed. Foundation-model weights (UNI2-h, Virchow2) and TCGA data are subject to their own licenses and must be obtained from their original sources.**
