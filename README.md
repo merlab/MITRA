@@ -11,12 +11,13 @@ labels from H&E, on breast, ovarian and lung cancer cohorts), MITRA-R matched or
 beat training on all tiles, random subsets, and two label-supervised selection baselines (ARReST, EvoPS),
 at a fraction of the compute.
 
-This repository has two, independent parts:
+This repository has two independent code parts, plus the supplementary material:
 
 | Directory | What it's for |
 |---|---|
 | [`train_pipeline/`](train_pipeline/) | Run MITRA **from scratch** on your own cohort of slides: tiling, embeddings, training a fresh self-supervised ranker, and (optionally) the label-free clustering step -- one command, configured by `config.yaml`. |
 | [`inference/`](inference/) | Generate tiles with MITRA's best-performing, cheapest setup -- **MITRA-R** (ranker-only) selection, using our pretrained ranker checkpoints (included). One command, no config file, just flags: point it at a slide or a folder of slides and it tiles, embeds, selects, and writes an interpretability overlay (attention heatmap + selected tiles outlined) per slide. |
+| [`supplementary/`](supplementary/) | The paper's full supplementary material: every supplementary note and table, plus the figures that did not fit in the 10-page journal version. |
 
 Each directory has its own README and its own `requirements.txt` / dependency install steps; they are
 not required to be used together.
