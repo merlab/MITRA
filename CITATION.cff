@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use MITRA in your research, please cite it as below."
+title: "MITRA: Morphology-Informed Tile Ranking with Attention"
+abstract: >-
+  Label-free, task-agnostic tile selection for whole-slide histopathology.
+  A self-supervised gated-attention ranker scores tiles from frozen foundation-model
+  embeddings, and compact tile subsets (MITRA-R: relevance only; MITRA-RD: relevance
+  plus embedding-space clustering) are reused across downstream prediction tasks.
+type: software
+authors:
+  - family-names: Ebrahimi
+    given-names: Amirhosein
+    email: aebra046@uottawa.ca
+    affiliation: "School of Electrical Engineering and Computer Science, University of Ottawa"
+  - family-names: Mer
+    given-names: Arvind
+    email: amer@uottawa.ca
+    affiliation: "Department of Biochemistry, Microbiology and Immunology, University of Ottawa"
+  - family-names: Komeili
+    given-names: Majid
+    email: majidkomeili@cunet.carleton.ca
+    affiliation: "School of Computer Science, Carleton University"
+repository-code: "https://github.com/EbrahimiAmirHosein/MITRA"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-08
+keywords:
+  - computational pathology
+  - whole-slide imaging
+  - tile selection
+  - multiple instance learning
+  - self-supervised learning
+  - foundation models
+preferred-citation:
+  type: article
+  title: "MITRA: Label-Free Tile Ranking for Compact and Reusable Whole-Slide Representations"
+  authors:
+    - family-names: Ebrahimi
+      given-names: Amirhosein
+    - family-names: Mer
+      given-names: Arvind
+    - family-names: Komeili
+      given-names: Majid
+  year: 2026
+  status: submitted
+  # After acceptance, add: journal: "IEEE Transactions on Medical Imaging", volume, issue, start, end, doi
