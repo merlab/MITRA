@@ -2,7 +2,7 @@
   <img src="MITRA-logo.svg" alt="MITRA logo" width="450">
 </p>
 
-# MITRA: label-free tile selection for whole-slide images
+# Not All Tiles Are Created Equal: Self-Supervised,Task-Agnostic Tile Selection with MITRA
 
 MITRA selects a fraction of each whole-slide image's tiles using no label of any kind -- only a
 self-supervised, patient-identity-contrastive ranker (and, in its hybrid form, a label-free clustering
